@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>MiniSNS</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #000; color: #fff; }
+  nav { background: #121212; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; }
+  .nav-logo span:first-child { color: #25F4EE; }
+  .nav-logo span:last-child { color: #FE2C55; }
+  nav a { color: #aaa; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #fff; }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+  }
+  .hero-logo {
+    font-size: 64px; font-weight: 900; letter-spacing: -2px;
+  }
+  .hero-logo span:first-child { color: #25F4EE; }
+  .hero-logo span:last-child { color: #FE2C55; }
+  .hero-sub {
+    color: #aaa; font-size: 16px; margin-top: 12px; line-height: 1.6;
+  }
+  .hero-buttons {
+    margin-top: 36px; display: flex; justify-content: center; gap: 16px;
+  }
+  .btn-primary {
+    display: inline-block; padding: 14px 40px;
+    background: #FE2C55; color: white;
+    text-decoration: none; border-radius: 4px; font-size: 16px; font-weight: 700;
+  }
+  .btn-primary:hover { background: #e8284e; }
+  .btn-secondary {
+    display: inline-block; padding: 14px 40px;
+    background: transparent; color: #fff; border: 1px solid #333;
+    text-decoration: none; border-radius: 4px; font-size: 16px; font-weight: 700;
+  }
+  .btn-secondary:hover { border-color: #555; background: #111; }
+
+  .features {
+    max-width: 640px; margin: 0 auto; padding: 20px 20px 60px;
+    display: flex; gap: 20px;
+  }
+  .feature {
+    flex: 1; background: #161616; border: 1px solid #222;
+    border-radius: 8px; padding: 24px; text-align: center;
+  }
+  .feature-icon { font-size: 32px; margin-bottom: 12px; }
+  .feature-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .feature-desc { color: #777; font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo"><span>Mini</span><span>SNS</span></a>
+    <a href="/timeline">タイムライン</a>
+    {% if session.get("user") %}
+    <a href="/post">投稿する</a>
+    <a href="/profile">プロフィール</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+
+  <div class="hero">
+    <div class="hero-logo"><span>Mini</span><span>SNS</span></div>
+    <p class="hero-sub">みんなとつながるミニ SNS<br>メッセージを投稿して共有しよう</p>
+    <div class="hero-buttons">
+      {% if session.get("user") %}
+      <a href="/timeline" class="btn-primary">タイムラインを見る</a>
+      <a href="/post" class="btn-secondary">投稿する</a>
+      {% else %}
+      <a href="/register" class="btn-primary">はじめる</a>
+      <a href="/login" class="btn-secondary">ログイン</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">📝</div>
+      <div class="feature-title">投稿する</div>
+      <div class="feature-desc">メッセージを投稿してみんなに共有しよう</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">👀</div>
+      <div class="feature-title">タイムライン</div>
+      <div class="feature-desc">みんなの投稿をリアルタイムでチェック</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">😎</div>
+      <div class="feature-title">プロフィール</div>
+      <div class="feature-desc">自分だけのプロフィールページを作ろう</div>
+    </div>
+  </div>
+</body>
+</html>
